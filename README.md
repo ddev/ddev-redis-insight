@@ -36,6 +36,18 @@ After installation, make sure to commit the `.ddev` directory to version control
 | `ddev describe` | View service status and used ports for Redis Insight |
 | `ddev logs -s redis-insight` | Check Redis Insight logs |
 
+## Without `ddev-router`
+
+If `ddev-router` is in `omit_containers`, the add-on publishes Redis Insight on `http://127.0.0.1:5540`, so only your own machine can reach it.
+
+To reach it from other machines, or with a remote Docker host, let the project's ports listen on all interfaces. Redis Insight gives access to Redis without a login, so do this only on a network you trust:
+
+```bash
+ddev config --bind-all-interfaces
+ddev add-on get ddev/ddev-redis-insight
+ddev restart
+```
+
 ## Advanced Customization
 
 You may need to adjust the password depending on your Redis configuration:
