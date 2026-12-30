@@ -13,8 +13,10 @@ ddev_version_constraint: '>= v1.24.10'
 post_install_actions:
   - |
     #ddev-description:If router disabled, directly expose port
+    # Listen only on localhost, as DDEV does for the ports it publishes itself
+    bind_ip={{ if .DdevProjectConfig.bind_all_interfaces }}0.0.0.0{{ else }}127.0.0.1{{ end }}
     if ( {{ contains "ddev-router" (list .DdevGlobalConfig.omit_containers | toString) }} ); then
-      printf "#ddev-generated\nservices:\n  redis-insight:\n    ports:\n      - 5540:5540\n" > docker-compose.redis-insight_norouter.yaml
+      printf "#ddev-generated\nservices:\n  redis-insight:\n    ports:\n      - %s:5540:5540\n" "${bind_ip}" > docker-compose.redis-insight_norouter.yaml
     fi
   - |
     #ddev-description:If Redis is optimized, set a password
